@@ -4,6 +4,7 @@
   "description": "Web UI for the pi coding agent",
   "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ravshansbox/pi-web.git"
@@ -36,14 +37,14 @@
     "build:bin": "node scripts/generate-bin.mjs",
     "preview": "vite preview",
     "start": "node build/server/server.js",
-    "prepack": "npm run build && npm run build:bin",
+    "prepack": "pnpm run build && pnpm run build:bin",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "tsc -p tsconfig.server.json && node --test 'test/*.test.mjs'",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm test"
   },
   "dependencies": {
     "ws": "^8.23.2"

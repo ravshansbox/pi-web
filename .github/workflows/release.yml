@@ -25,6 +25,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+
       - name: Set up Node.js
         uses: actions/setup-node@v7.2.0
         with:
@@ -32,10 +35,10 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Check package
-        run: npm run check
+        run: pnpm run check
 
       - name: Create release
         run: >-
@@ -71,7 +74,7 @@ jobs:
           package-manager-cache: false
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Set package version
         run: npm version "$VERSION" --no-git-tag-version
